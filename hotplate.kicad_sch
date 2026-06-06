@@ -1594,6 +1594,246 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "LTST-C150KGKT:LTST-C150KGKT"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "LED"
+				(at 12.7 8.89 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Value" "LTST-C150KGKT"
+				(at 12.7 6.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+				)
+			)
+			(property "Footprint" "LEDC3216X120N"
+				(at 12.7 -93.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://optoelectronics.liteon.com/upload/download/ds22-2000-072/ltst-c150kgkt.pdf"
+				(at 12.7 -193.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Description" "Lite-On LTST-C150KGKT, CHIPLED 1206 571 nm Green LED, 3216 (1206) SMD package"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Height" "1.2"
+				(at 12.7 -393.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Mouser Part Number" "859-LTST-C150KGKT"
+				(at 12.7 -493.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Lite-On/LTST-C150KGKT?qs=G7lFeYdtIHB%2FzaFKBwEyXw%3D%3D"
+				(at 12.7 -593.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer_Name" "Lite-On"
+				(at 12.7 -693.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(property "Manufacturer_Part_Number" "LTST-C150KGKT"
+				(at 12.7 -793.65 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left bottom)
+					(hide yes)
+				)
+			)
+			(symbol "LTST-C150KGKT_1_1"
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 5.08 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54) (xy 5.08 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 10.16 2.54) (xy 10.16 -2.54) (xy 5.08 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.334 4.318) (xy 4.572 3.556) (xy 3.81 5.08) (xy 5.334 4.318)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 6.35 2.54) (xy 3.81 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 7.874 4.318) (xy 7.112 3.556) (xy 6.35 5.08) (xy 7.874 4.318)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 8.89 2.54) (xy 6.35 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 10.16 0) (xy 12.7 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 0 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "MCU_ST_STM32C0:STM32C071F8Px"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -3175,6 +3415,17 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "LED forward voltage: 2.0V\nDesired current: 3mA (~10% luminosity)\n\nR = (3.3V - 2.0V) / 3mA\n  = ~430 ohm"
+		(exclude_from_sim no)
+		(at 223.774 26.162 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "21da35a2-8253-4b7a-ad13-5c73b3b94c29")
+	)
 	(text "Board currents:\n- STM32C0: ~50mA / max 100mA\n- MAX31855: 1.5mA\n- SSR-25: 15mA\n\nFuse limits: \n- Hold: 100mA\n- Trip: 250mA"
 		(exclude_from_sim no)
 		(at 76.962 35.814 0)
@@ -3242,10 +3493,6 @@
 		(uuid "4dbcc710-3746-4c1a-afad-1015fcf9c610")
 	)
 	(no_connect
-		(at 128.27 110.49)
-		(uuid "5c6b42fc-a795-4932-85f6-00ffb2b5a7b7")
-	)
-	(no_connect
 		(at 243.84 76.2)
 		(uuid "76d86355-336a-4abc-900c-a48a80ce9c20")
 	)
@@ -3256,10 +3503,6 @@
 	(no_connect
 		(at 243.84 78.74)
 		(uuid "d9438f0f-d34d-48e0-88ff-34f0b01ad8dc")
-	)
-	(no_connect
-		(at 243.84 83.82)
-		(uuid "dbf03e0a-7f7d-452e-812d-27368ceb1da0")
 	)
 	(wire
 		(pts
@@ -3543,6 +3786,16 @@
 	)
 	(wire
 		(pts
+			(xy 127 110.49) (xy 128.27 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d1cc71b-31af-4f44-97ee-e910004e707a")
+	)
+	(wire
+		(pts
 			(xy 246.38 81.28) (xy 243.84 81.28)
 		)
 		(stroke
@@ -3813,6 +4066,16 @@
 	)
 	(wire
 		(pts
+			(xy 246.38 83.82) (xy 243.84 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbfc1473-857f-4362-9256-396b4c85a086")
+	)
+	(wire
+		(pts
 			(xy 140.97 142.24) (xy 142.24 142.24)
 		)
 		(stroke
@@ -3853,6 +4116,16 @@
 	)
 	(wire
 		(pts
+			(xy 222.25 35.56) (xy 224.79 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e72f9ed2-139b-4454-bf1a-c6ee9f3253a7")
+	)
+	(wire
+		(pts
 			(xy 238.76 147.32) (xy 238.76 151.13)
 		)
 		(stroke
@@ -3870,6 +4143,26 @@
 			(type default)
 		)
 		(uuid "e833f062-46f3-4999-9d3e-af1cb264e382")
+	)
+	(wire
+		(pts
+			(xy 195.58 35.56) (xy 196.85 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecf57aed-8c3c-48a4-aad4-450d5f5311db")
+	)
+	(wire
+		(pts
+			(xy 212.09 35.56) (xy 214.63 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef028448-86a9-47d3-bbf1-4ab94fb7c1bd")
 	)
 	(wire
 		(pts
@@ -4345,6 +4638,50 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "LED"
+		(shape input)
+		(at 246.38 83.82 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "8fd01fb5-2980-4d63-94cf-cf630d6a22eb")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 252.8123 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "LED"
+		(shape input)
+		(at 224.79 35.56 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9007c788-b93a-48c2-a89a-323b9f44e3da")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.2223 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -4865,6 +5202,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 195.58 35.56 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3084dcb7-8864-49e9-8d6b-10d299aef225")
+		(property "Reference" "#PWR014"
+			(at 189.23 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 191.77 35.5599 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.58 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 195.58 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a6d9b670-1ffb-400f-81e0-be3a8ef2f29d")
+		)
+		(instances
+			(project ""
+				(path "/2afbc6aa-daca-4c07-86d1-92e878bf2b4c"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 224.79 142.24 90)
 		(unit 1)
@@ -5102,6 +5506,74 @@
 			(project ""
 				(path "/2afbc6aa-daca-4c07-86d1-92e878bf2b4c"
 					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 218.44 35.56 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "65a3f8fe-c7f2-4f8f-8041-0bc76cd4a674")
+		(property "Reference" "R4"
+			(at 218.44 29.21 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "430"
+			(at 218.44 31.75 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 218.44 37.338 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.44 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 218.44 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "53526eb0-e3c6-439b-b916-fe070e08f293")
+		)
+		(pin "2"
+			(uuid "8d75d2cd-1fb1-422d-b4e7-313a36339165")
+		)
+		(instances
+			(project ""
+				(path "/2afbc6aa-daca-4c07-86d1-92e878bf2b4c"
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -5631,6 +6103,73 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 127 110.49 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "97ea8210-f3d2-4202-9cc6-fc426fd52f2a")
+		(property "Reference" "#PWR013"
+			(at 120.65 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 123.19 110.4899 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 127 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7c9435d9-347d-41dc-b6d7-e6c9403acb57")
+		)
+		(instances
+			(project ""
+				(path "/2afbc6aa-daca-4c07-86d1-92e878bf2b4c"
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Transistor_BJT:BC848")
 		(at 236.22 142.24 0)
 		(unit 1)
@@ -5701,6 +6240,126 @@
 			(project ""
 				(path "/2afbc6aa-daca-4c07-86d1-92e878bf2b4c"
 					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "LTST-C150KGKT:LTST-C150KGKT")
+		(at 196.85 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a23a2209-ae93-449a-94fd-19818d00e2bf")
+		(property "Reference" "LED1"
+			(at 204.47 25.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LTST-C150KGKT"
+			(at 204.47 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "LEDC3216X120N"
+			(at 209.55 129.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://optoelectronics.liteon.com/upload/download/ds22-2000-072/ltst-c150kgkt.pdf"
+			(at 209.55 229.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Description" "Lite-On LTST-C150KGKT, CHIPLED 1206 571 nm Green LED, 3216 (1206) SMD package"
+			(at 196.85 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Height" "1.2"
+			(at 209.55 429.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Mouser Part Number" "859-LTST-C150KGKT"
+			(at 209.55 529.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Mouser Price/Stock" "https://www.mouser.co.uk/ProductDetail/Lite-On/LTST-C150KGKT?qs=G7lFeYdtIHB%2FzaFKBwEyXw%3D%3D"
+			(at 209.55 629.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Name" "Lite-On"
+			(at 209.55 729.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer_Part_Number" "LTST-C150KGKT"
+			(at 209.55 829.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0e22bbc2-0841-4d9e-8116-a7087bd610cc")
+		)
+		(pin "2"
+			(uuid "a5cde475-4ce2-4952-b73b-c74c9f8b4826")
+		)
+		(instances
+			(project ""
+				(path "/2afbc6aa-daca-4c07-86d1-92e878bf2b4c"
+					(reference "LED1")
 					(unit 1)
 				)
 			)
