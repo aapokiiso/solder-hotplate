@@ -4993,7 +4993,7 @@
 		)
 		(uuid "1956c76a-b3dd-4d37-a3e1-ce960535b6fc")
 	)
-	(label "USB_DP"
+	(label "USB_D_P"
 		(at 246.38 91.44 0)
 		(effects
 			(font
@@ -5023,7 +5023,7 @@
 		)
 		(uuid "3b7a6d9e-319e-4433-be52-6f7614baf7a5")
 	)
-	(label "USB_DM"
+	(label "USB_D_N"
 		(at 246.38 88.9 0)
 		(effects
 			(font
@@ -5053,7 +5053,7 @@
 		)
 		(uuid "67de7186-3980-439a-adab-f588ca0ff556")
 	)
-	(label "USB_DP"
+	(label "USB_D_P"
 		(at 48.26 74.93 180)
 		(effects
 			(font
@@ -5123,7 +5123,7 @@
 		)
 		(uuid "c66a42d7-5d0f-492f-9c0d-956bee6ee82f")
 	)
-	(label "USB_DM"
+	(label "USB_D_N"
 		(at 83.82 72.39 0)
 		(effects
 			(font
@@ -5163,7 +5163,7 @@
 		)
 		(uuid "f2abc2ef-e677-4736-b869-33e0b0545cbb")
 	)
-	(label "USB_DM"
+	(label "USB_D_N"
 		(at 48.26 77.47 180)
 		(effects
 			(font
@@ -5193,7 +5193,7 @@
 		)
 		(uuid "f9d463d0-bbaf-4eb5-8e39-ba8e889635b2")
 	)
-	(label "USB_DP"
+	(label "USB_D_P"
 		(at 83.82 69.85 0)
 		(effects
 			(font
