@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "SEGGER_RTT.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -31,7 +31,11 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-
+/* MAX31855 frame layout, see the "Memory Map" table in its datasheet. */
+#define MAX31855_FAULT      (1UL << 16)
+#define MAX31855_FAULT_SCV  (1UL << 2)
+#define MAX31855_FAULT_SCG  (1UL << 1)
+#define MAX31855_FAULT_OC   (1UL << 0)
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -58,7 +62,9 @@ static void MX_SPI1_Init(void);
 static void MX_USART1_UART_Init(void);
 static void MX_USB_PCD_Init(void);
 /* USER CODE BEGIN PFP */
-
+static HAL_StatusTypeDef MAX31855_Read(uint32_t *frame);
+static void MAX31855_Print(uint32_t frame);
+static void PrintCentiCelsius(int32_t centi);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -99,7 +105,8 @@ int main(void)
   MX_USART1_UART_Init();
   MX_USB_PCD_Init();
   /* USER CODE BEGIN 2 */
-
+  SEGGER_RTT_Init();
+  SEGGER_RTT_WriteString(0, "solder-hotplate started\r\n");
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -107,6 +114,17 @@ int main(void)
   while (1)
   {
 	HAL_GPIO_TogglePin(GPIOA, LED_Pin);
+
+	uint32_t frame;
+	if (MAX31855_Read(&frame) == HAL_OK)
+	{
+	  MAX31855_Print(frame);
+	}
+	else
+	{
+	  SEGGER_RTT_WriteString(0, "MAX31855: SPI read failed\r\n");
+	}
+
 	HAL_Delay(1000);
 
     /* USER CODE END WHILE */
@@ -179,7 +197,7 @@ static void MX_SPI1_Init(void)
   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
-  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_2;
+  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_4;
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
@@ -298,10 +316,13 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(MAX31855_CS_GPIO_Port, MAX31855_CS_Pin, GPIO_PIN_SET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOA, RELAY_Pin|LED_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : RELAY_Pin LED_Pin */
-  GPIO_InitStruct.Pin = RELAY_Pin|LED_Pin;
+  /*Configure GPIO pins : MAX31855_CS_Pin RELAY_Pin LED_Pin */
+  GPIO_InitStruct.Pin = MAX31855_CS_Pin|RELAY_Pin|LED_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -313,6 +334,70 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
+
+/**
+  * @brief  Reads one 32-bit frame from the MAX31855.
+  *         The chip converts continuously and pulling CS low only latches the
+  *         latest result. A conversion takes up to 100 ms, so reading faster
+  *         than that returns the same value again.
+  */
+static HAL_StatusTypeDef MAX31855_Read(uint32_t *frame)
+{
+  uint8_t rx[4];
+
+  HAL_GPIO_WritePin(MAX31855_CS_GPIO_Port, MAX31855_CS_Pin, GPIO_PIN_RESET);
+  HAL_StatusTypeDef status = HAL_SPI_Receive(&hspi1, rx, sizeof(rx), 10);
+  HAL_GPIO_WritePin(MAX31855_CS_GPIO_Port, MAX31855_CS_Pin, GPIO_PIN_SET);
+
+  if (status == HAL_OK)
+  {
+    *frame = ((uint32_t)rx[0] << 24) | ((uint32_t)rx[1] << 16)
+           | ((uint32_t)rx[2] << 8) | (uint32_t)rx[3];
+  }
+  return status;
+}
+
+/**
+  * @brief  Prints the thermocouple and cold junction temperatures over RTT.
+  */
+static void MAX31855_Print(uint32_t frame)
+{
+  /* Thermocouple temperature is the top 14 bits, signed, in 0.25 °C steps. */
+  int32_t thermocouple = (int16_t)(frame >> 16) >> 2;
+  /* Cold junction temperature is bits 15..4, signed, in 0.0625 °C steps. */
+  int32_t cold_junction = (int16_t)(frame & 0xFFFF) >> 4;
+
+  SEGGER_RTT_printf(0, "raw 0x%08X  ", (unsigned)frame);
+
+  if (frame & MAX31855_FAULT)
+  {
+    SEGGER_RTT_WriteString(0, "thermocouple FAULT:");
+    if (frame & MAX31855_FAULT_OC)  SEGGER_RTT_WriteString(0, " open circuit");
+    if (frame & MAX31855_FAULT_SCG) SEGGER_RTT_WriteString(0, " shorted to GND");
+    if (frame & MAX31855_FAULT_SCV) SEGGER_RTT_WriteString(0, " shorted to VCC");
+  }
+  else
+  {
+    SEGGER_RTT_WriteString(0, "thermocouple ");
+    PrintCentiCelsius(thermocouple * 25);
+  }
+
+  SEGGER_RTT_WriteString(0, "  cold junction ");
+  PrintCentiCelsius(cold_junction * 625 / 100);
+  SEGGER_RTT_WriteString(0, "\r\n");
+}
+
+/**
+  * @brief  Prints hundredths of a degree as e.g. "-1.25 C".
+  *         SEGGER_RTT_printf has no float support, so this is done by hand.
+  */
+static void PrintCentiCelsius(int32_t centi)
+{
+  uint32_t magnitude = (centi < 0) ? (uint32_t)-centi : (uint32_t)centi;
+
+  SEGGER_RTT_printf(0, "%s%u.%02u C", (centi < 0) ? "-" : "",
+                    (unsigned)(magnitude / 100), (unsigned)(magnitude % 100));
+}
 
 /* USER CODE END 4 */
 

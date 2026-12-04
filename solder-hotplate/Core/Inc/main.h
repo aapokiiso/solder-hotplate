@@ -57,6 +57,8 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define MAX31855_CS_Pin GPIO_PIN_0
+#define MAX31855_CS_GPIO_Port GPIOA
 #define RELAY_Pin GPIO_PIN_3
 #define RELAY_GPIO_Port GPIOA
 #define LED_Pin GPIO_PIN_7
